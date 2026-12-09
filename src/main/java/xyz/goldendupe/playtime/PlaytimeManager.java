@@ -3,7 +3,6 @@ package xyz.goldendupe.playtime;
 import bet.astral.messenger.v2.placeholder.collection.PlaceholderList;
 import bet.astral.messenger.v2.translation.TranslationKey;
 import me.antritus.materialism.api.Cause;
-import me.antritus.materialism.messenger.Placeholders;
 import org.bukkit.Bukkit;
 import org.bukkit.Statistic;
 import org.bukkit.entity.Player;
@@ -27,13 +26,13 @@ public class PlaytimeManager implements Listener {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
 
         for (Player player : Bukkit.getOnlinePlayers()) {
-            player.getScheduler().run(plugin, task -> checkAndSchedule(player), null);
+            player.getScheduler().run(plugin, _ -> checkAndSchedule(player), null);
         }
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        checkAndSchedule(event.getPlayer());
+        event.getPlayer().getScheduler().runDelayed(plugin, t->checkAndSchedule(event.getPlayer()), null, 10);
     }
 
     private void checkAndSchedule(Player player) {

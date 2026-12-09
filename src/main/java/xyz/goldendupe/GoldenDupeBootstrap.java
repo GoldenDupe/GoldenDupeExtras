@@ -8,6 +8,7 @@ import bet.astral.messenger.v2.source.LanguageTable;
 import bet.astral.messenger.v2.source.source.FileLanguageSource;
 import bet.astral.messenger.v2.source.source.LanguageSource;
 import bet.astral.messenger.v2.translation.Translation;
+import bet.astral.messenger.v3.minecraft.paper.PaperMessenger;
 import com.google.gson.Gson;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
@@ -17,6 +18,8 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.CommandSender;
+import org.bukkit.craftbukkit.entity.CraftPlayer;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.incendo.cloud.minecraft.extras.AudienceProvider;
 import org.incendo.cloud.minecraft.extras.MinecraftExceptionHandler;
@@ -66,7 +69,13 @@ public class GoldenDupeBootstrap implements PluginBootstrap {
 //			messenger.enablePrefix();
 
 			messenger.loadTranslations(Translations.class); // Load using built in reflection methods
-
+			messenger.registerReceiverConverter(o-> {
+				if (o.getClass().isAssignableFrom(CraftPlayer.class)){
+					Player player = (Player) o;
+					return PaperMessenger.playerManager.players.get(((Player) o).getUniqueId());
+				}
+				return null;
+			});
 
 //			messenger.message(messenger.console(), Translations.MESSENGER_TEST);
 		} catch (IOException e) {

@@ -10,6 +10,9 @@ public class DataFlags {
     public static final NamespacedKey UNDUPABLE_AFTER_APPLYING_ENCHANTMENT_KEY = new NamespacedKey("goldendupe", "undupable-after-enchantment");
     public static final PersistentDataKey<Boolean> UNDUPABLE_AFTER_APPLYING_ENCHANTMENT_PDC_KEY = PersistentDataKey.of(UNDUPABLE_AFTER_APPLYING_ENCHANTMENT_KEY, PersistentDataType.BOOLEAN);
 
+    public static final NamespacedKey CANNOT_BE_A_HAT_KEY = new NamespacedKey("goldendupe", "i-am-not-a-hat");
+    public static final PersistentDataKey<Boolean> CANNOT_BE_A_HAT_KEY_PDC_KEY = PersistentDataKey.of(CANNOT_BE_A_HAT_KEY, PersistentDataType.BOOLEAN);
+
     public static final NamespacedKey SKULL_OWNER_KEY = new NamespacedKey("goldendupe", "skull-owner");
     public static final PersistentDataKey<String> SKULL_OWNER_PDC_KEY = PersistentDataKey.of(SKULL_OWNER_KEY, PersistentDataType.STRING);
 

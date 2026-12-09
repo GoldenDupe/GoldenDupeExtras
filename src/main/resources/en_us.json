@@ -162,5 +162,19 @@
   "shop.page.kits.title": "Kits",
   "shop.page.kits.description": "<!i><gray>Basic item kits",
   "product.kit.start.name": "Starter Kit",
-  "product.kit.start.description": "<!i><gray>Basic starting gear.\n  Iron armor, iron tools, shield, food and blocks"
+  "product.kit.start.description": "<!i><gray>Basic starting gear.\n  Iron armor, iron tools, shield, food and blocks",
+
+  "hat.success": "<green>Placed your item as your hat!",
+  "hat.incompatible": "<red>Cannot place your item as your hat.",
+  "hat.no-item": "<red>You are not holding anything.",
+  "hat.curse": "<red>Your helmet/hat is cursed with curse of binding.",
+  "unhattable.no-item": "<red>You are not holding anything.",
+  "unhattable.set": "<red>Made your item unhattable",
+  "unhattable.unset": "<green>Made your item hattable",
+  "bindinghat.no-item": "<red>You are not holding anything.",
+  "bindinghat.set": "<red>Made your item cursed",
+  "bindinghat.unset": "<green>Removed the curse of the hat",
+
+  "chat.balance": "<green>Balance <white>$%amount%"
+
 }

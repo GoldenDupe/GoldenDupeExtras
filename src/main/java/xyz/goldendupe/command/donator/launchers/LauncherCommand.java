@@ -53,13 +53,13 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
     public LauncherCommand(GoldenDupeCommandRegister register, PaperCommandManager.Bootstrapped<CommandSender> commandManager) {
         super(register, commandManager);
 
-
+/*
         abstractLauncherCommand("wind-charge-launcher", "launcher-wind-charge");
         abstractLauncherCommand("small-fireball-launcher", "launcher-small-fireball");
         abstractLauncherCommand("fireball-launcher", "launcher-fireball");
         abstractLauncherCommand("dragon-fireball-launcher", "launcher-dragon-fireball");
         abstractLauncherCommand("egg-launcher", "launcher-egg");
-
+ */
         command("launchers", Description.EMPTY,
                 b->
                         b.senderType(Player.class)
@@ -101,6 +101,9 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
                 })
                 .actionGeneral(context -> {
                             Player player = context.getWho();
+                            if (!player.hasPermission(launcher.getPermission())){
+                                return;
+                            }
                             player.getInventory().addItem(launcher.getItem());
                         }
                 )
@@ -139,7 +142,9 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
                 TranslationKey.of("launcher.spit_fireball.description"),
                 Material.RESIN_BRICK,
                 100,
-                MemberType.DONATOR.permissionOf("fireball_spit")) {
+                MemberType.DONATOR.permissionOf("fireball_spit"),
+                0.1
+                ) {
             @Override
             protected EntityType getProjectile() {
                 return EntityType.SMALL_FIREBALL;
@@ -153,7 +158,9 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
                 TranslationKey.of("launcher.fireball.description"),
                 Material.BLAZE_ROD,
                 50,
-                MemberType.DONATOR.permissionOf("fireball")) {
+                MemberType.DONATOR.permissionOf("fireball"),
+                1
+                ) {
             @Override
             protected EntityType getProjectile() {
                 return EntityType.FIREBALL;
@@ -166,7 +173,9 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
                 TranslationKey.of("launcher.dragon_fireball.description"),
                 Material.END_ROD,
                 20,
-                MemberType.DONATOR.permissionOf("dragon-fireball-launcher")) {
+                MemberType.DONATOR.permissionOf("dragon-fireball-launcher"),
+                15.0
+        ) {
             @Override
             protected EntityType getProjectile() {
                 return EntityType.DRAGON_FIREBALL;
@@ -179,7 +188,9 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
                 TranslationKey.of("launcher.egg.description"),
                 Material.BONE,
                 50,
-                MemberType.DONATOR.permissionOf("egg-launcher")) {
+                MemberType.DONATOR.permissionOf("egg-launcher"),
+                0
+                ) {
             @Override
             protected EntityType getProjectile() {
                 return EntityType.EGG;
@@ -192,7 +203,9 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
                 TranslationKey.of("launcher.windcharge.description"),
                 Material.BREEZE_ROD,
                 50,
-                MemberType.DONATOR.permissionOf("wind-charge-launcher")) {
+                MemberType.DONATOR.permissionOf("wind-charge-launcher"),
+                3.0
+                ) {
             @Override
             protected EntityType getProjectile() {
                 return EntityType.BREEZE_WIND_CHARGE;
@@ -230,6 +243,7 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
 
             event.setCancelled(true);
             launcher.launch(player);
+            player.setCooldown(item, launcher.cooldown);
         }
     }
 
@@ -244,8 +258,9 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
         private int durability;
         @Getter
         private String permission;
+        private int cooldown;
 
-        public Launcher(String commandName, NamespacedKey id, TranslationKey translationName, TranslationKey description, Material material, int durability, String permission) {
+        public Launcher(String commandName, NamespacedKey id, TranslationKey translationName, TranslationKey description, Material material, int durability, String permission, double cooldown) {
             LAUNCHERS.put(commandName, this);
             LAUNCHERS.put(id.toString(), this);
             this.translationName = translationName;
@@ -254,9 +269,10 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
             this.material = material;
             this.durability = durability;
             this.permission = permission;
+            this.cooldown = (int) (cooldown*20);
         }
 
-        public Launcher(String commandName, NamespacedKey id, TranslationKey translationName, TranslationKey description, Material material, CustomModelData customModelData, int durability, String permission) {
+        public Launcher(String commandName, NamespacedKey id, TranslationKey translationName, TranslationKey description, Material material, CustomModelData customModelData, int durability, String permission, double cooldown) {
             LAUNCHERS.put(commandName, this);
             LAUNCHERS.put(id.toString(), this);
             this.id = id;
@@ -266,6 +282,7 @@ public class LauncherCommand extends GDCloudCommand implements InitAfterBootstra
             this.customModelData = customModelData;
             this.durability = durability;
             this.permission = permission;
+            this.cooldown = (int) (cooldown*20);
         }
 
         public ItemStack getItem() {

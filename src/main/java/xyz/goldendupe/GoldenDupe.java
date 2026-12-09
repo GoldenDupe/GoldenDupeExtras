@@ -32,6 +32,7 @@ import net.milkbowl.vault.chat.Chat;
 
 import xyz.goldendupe.database.PlayerDatabase;
 import xyz.goldendupe.listeners.GDListener;
+import xyz.goldendupe.listeners.IgnoreMeListenerSearcher;
 import xyz.goldendupe.messenger.GoldenMessenger;
 import xyz.goldendupe.playtime.PlaytimeManager;
 import xyz.goldendupe.utils.Timer;
@@ -192,6 +193,11 @@ public final class GoldenDupe extends JavaPlugin {
             ClassInfoList classInfo = scanResult.getClassesImplementing(Listener.class);
             List<Class<?>> classes = classInfo.loadClasses();
             for (Class<?> clazz : classes) {
+                if (clazz.isAnnotationPresent(IgnoreMeListenerSearcher.class)) {
+                    getLogger().info("Skipping listener: "+ clazz.getName());
+                    continue;
+                }
+                getLogger().info("Registered listener: "+ clazz.getName());
                 registerListener(clazz);
             }
         }

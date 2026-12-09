@@ -8,6 +8,7 @@ import org.bukkit.event.Listener;
 import xyz.goldendupe.GoldenDupe;
 import xyz.goldendupe.economy.Causes;
 
+@IgnoreMeListenerSearcher
 public class FirstJoinListener implements GDListener, Listener {
     private final GoldenDupe goldenDupe;
 

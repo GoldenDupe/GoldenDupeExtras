@@ -39,6 +39,7 @@ import java.util.Objects;
 
 import static xyz.goldendupe.utils.HeadUtils.updateHeadNoFetch;
 
+@IgnoreMeListenerSearcher
 public class DeathHeadListener implements GDListener, Listener {
     private static FluffyCombat fluffyCombat;
     private static GoldenDupe goldenDupe;
