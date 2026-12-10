@@ -61,9 +61,6 @@ dependencies {
     compileOnly 'org.projectlombok:lombok:1.18.34'
     annotationProcessor 'org.projectlombok:lombok:1.18.34'
 
-    implementation 'org.apache.commons:commons-math3:3.6.1'
-
-    compileOnly "com.github.MilkBowl:VaultAPI:1.7"  // Vault
     compileOnly 'net.luckperms:api:5.4' // Luckperms
 
     // Scoreboard
@@ -74,7 +71,7 @@ dependencies {
     // Add packet adapter implementations you want:
     runtimeOnly("net.megavex:scoreboard-library-modern:$scoreboardLibraryVersion:mojmap") // Mojang mapped variant (only use if you know what you're doing!)
 
-    compileOnly files('libs/fluffy-1.5.6.jar')
+    compileOnly files('libs/fluffy-1.5.9-7.jar')
     compileOnly files('libs/Materialism-1.0.1-all.jar')
 
     // Other Dependencies
