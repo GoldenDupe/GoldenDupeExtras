@@ -73,11 +73,15 @@ public class GoldenDupeBootstrap implements PluginBootstrap {
 
 			messenger.loadTranslations(Translations.class); // Load using built in reflection methods
 			messenger.registerReceiverConverter(o-> {
-				if (o.getClass().isAssignableFrom(CraftPlayer.class)){
-					Player player = (Player) o;
-					return PaperMessenger.playerManager.players.get(((Player) o).getUniqueId());
-				}
-				return null;
+                try {
+                    if (o.getClass().isAssignableFrom(Class.forName("org.bukkit.craftbukkit.entity.CraftPlayer"))){
+                        Player player = (Player) o;
+                        return PaperMessenger.playerManager.players.get(((Player) o).getUniqueId());
+                    }
+                } catch (ClassNotFoundException e) {
+					return null;
+                }
+                return null;
 			});
 
 //			messenger.message(messenger.console(), Translations.MESSENGER_TEST);

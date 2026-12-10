@@ -26,11 +26,8 @@ public class GoldenDupeCommandRegister implements PaperCommandRegisterer<Command
 		this.bootstrap = bootstrap;
 
 		registerCommands(
-				"xyz.goldendupe.command"
+				"xyz.goldendupe.gd_extras.command"
 		);
-		if (isDebug()){
-			registerCommands("xyz.goldendupe.command.test");
-		}
 	}
 
 	@Override

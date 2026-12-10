@@ -1,6 +1,7 @@
 package xyz.goldendupe.gd_extras.command;
 
 import bet.astral.cloudplusplus.annotations.Cloud;
+import bet.astral.messenger.v2.Messenger;
 import bet.astral.messenger.v2.component.ComponentType;
 import bet.astral.messenger.v2.translation.TranslationKey;
 import bet.astral.messenger.v3.utils.ComponentSplit;
@@ -13,6 +14,7 @@ import org.bukkit.entity.Player;
 import org.incendo.cloud.bukkit.parser.OfflinePlayerParser;
 import org.incendo.cloud.description.Description;
 import org.incendo.cloud.paper.PaperCommandManager;
+import xyz.goldendupe.gd_extras.GoldenDupe;
 import xyz.goldendupe.gd_extras.GoldenDupeCommandRegister;
 import xyz.goldendupe.gd_extras.command.cloud.GDCloudCommand;
 import xyz.goldendupe.gd_extras.utils.MemberType;
@@ -35,56 +37,62 @@ public class ChangeLogCommand extends GDCloudCommand {
                         )
                         .permission(MemberType.DEFAULT.permissionOf("changelog"))
                         .senderType(Player.class)
-                        .argument(OfflinePlayerParser.offlinePlayerComponent().name("target"))
                         .handler(context -> {
                             Player sender = context.sender();
-
-                            Book.Builder builder = Book.builder();
-                            Component rawEntry = messenger.parseComponent(
-                                    TranslationKey.of("entry.1"),
-                                    messenger.getLocale(),
-                                    ComponentType.CHAT
-                            );
-
-                            List<Component> lines = ComponentSplit.split(rawEntry, "\n");
-                            Component current = Component.empty();
-                            boolean isFirstLineOnPage = true;
-
-                            for (Component line : lines) {
-                                Component candidate = isFirstLineOnPage
-                                        ? line
-                                        : current.appendNewline().append(line);
-
-                                if (MinecraftBookFormatter.exceedsSinglePage(candidate)) {
-                                    if (!isFirstLineOnPage) {
-                                        builder.addPage(current);
-                                    }
-
-                                    if (MinecraftBookFormatter.exceedsSinglePage(line)) {
-                                        String plainLine = PlainTextComponentSerializer.plainText().serialize(line);
-                                        List<String> splitPages = MinecraftBookFormatter.splitIntoPages(plainLine);
-                                        for (int i = 0; i < splitPages.size() - 1; i++) {
-                                            builder.addPage(Component.text(splitPages.get(i)).style(line.style()));
-                                        }
-                                        current = Component.text(splitPages.get(splitPages.size() - 1)).style(line.style());
-                                        isFirstLineOnPage = false;
-                                    } else {
-                                        current = line;
-                                        isFirstLineOnPage = false;
-                                    }
-                                } else {
-                                    current = candidate;
-                                    isFirstLineOnPage = false;
-                                }
-                            }
-
-                            if (!isFirstLineOnPage) {
-                                builder.addPage(current);
-                            }
-
-                            sender.openBook(builder);
+                            openChangeLog(messenger, sender);
                         })
         );
+    }
+
+    public static void openChangeLog(Messenger messenger, Player sender) {
+        Book.Builder builder = Book.builder();
+
+        for (int entry = GoldenDupe.LATEST_CHANGE_LOG; entry > 0; entry--) {
+
+            Component rawEntry = messenger.parseComponent(
+                    TranslationKey.of("change-log.entry."+entry),
+                    messenger.getLocale(),
+                    ComponentType.CHAT
+            );
+
+            List<Component> lines = ComponentSplit.split(rawEntry, "\n");
+            Component current = Component.empty();
+            boolean isFirstLineOnPage = true;
+
+            for (Component line : lines) {
+                Component candidate = isFirstLineOnPage
+                        ? line
+                        : current.appendNewline().append(line);
+
+                if (MinecraftBookFormatter.exceedsSinglePage(candidate)) {
+                    if (!isFirstLineOnPage) {
+                        builder.addPage(current);
+                    }
+
+                    if (MinecraftBookFormatter.exceedsSinglePage(line)) {
+                        String plainLine = PlainTextComponentSerializer.plainText().serialize(line);
+                        List<String> splitPages = MinecraftBookFormatter.splitIntoPages(plainLine);
+                        for (int i = 0; i < splitPages.size() - 1; i++) {
+                            builder.addPage(Component.text(splitPages.get(i)).style(line.style()));
+                        }
+                        current = Component.text(splitPages.get(splitPages.size() - 1)).style(line.style());
+                        isFirstLineOnPage = false;
+                    } else {
+                        current = line;
+                        isFirstLineOnPage = false;
+                    }
+                } else {
+                    current = candidate;
+                    isFirstLineOnPage = false;
+                }
+            }
+
+            if (!isFirstLineOnPage) {
+                builder.addPage(current);
+            }
+        }
+
+        sender.openBook(builder);
     }
 
     public static class MinecraftBookFormatter {

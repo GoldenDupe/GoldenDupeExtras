@@ -1,6 +1,6 @@
 name: GoldenDupeExtras
 version: '${version}'
-api-version: '1.21'
+api-version: '26.3'
 authors: [Antritus]
 description: GoldenDupe's new engine is here!
 #website: goldendupe.xyz
@@ -9,9 +9,9 @@ description: GoldenDupe's new engine is here!
 main: xyz.goldendupe.gd_extras.GoldenDupe
 # Makes sure the plugin is used by paper servers and not spigot servers
 # Loads commands
-bootstrapper: xyz.goldendupe.GoldenDupeBootstrap
+bootstrapper: xyz.goldendupe.gd_extras.GoldenDupeBootstrap
 # Loads the libraries for the plugin
-loader: xyz.goldendupe.GoldenDupeLoader
+loader: xyz.goldendupe.gd_extras.GoldenDupeLoader
 
 folia-supported: true
 

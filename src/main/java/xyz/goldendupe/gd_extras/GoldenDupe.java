@@ -44,6 +44,7 @@ import static xyz.goldendupe.gd_extras.utils.Resource.loadResourceAsTemp;
 import static xyz.goldendupe.gd_extras.utils.Resource.loadResourceToFile;
 
 public final class GoldenDupe extends JavaPlugin {
+    public static int LATEST_CHANGE_LOG = 2;
     @Getter
     private ScoreboardLibrary scoreboardLibrary;
     public static Spark spark;

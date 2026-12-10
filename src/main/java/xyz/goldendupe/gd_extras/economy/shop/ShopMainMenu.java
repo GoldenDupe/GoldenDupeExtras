@@ -32,14 +32,13 @@ public class ShopMainMenu {
 
         ArrayList<Product> enchantmentProducts = new ArrayList<>();
 
-        enchantmentProducts.add(enchantment(Enchantment.MENDING, 250, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.BINDING_CURSE, 50, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.VANISHING_CURSE, 50, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.WIND_BURST, 2000, true, true));
-        enchantmentProducts.add(enchantment(Enchantment.MENDING, 250, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.SWIFT_SNEAK, 250, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.SOUL_SPEED, 250, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.FROST_WALKER, 250, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.MENDING, 50, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.BINDING_CURSE, 10, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.VANISHING_CURSE, 10, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.WIND_BURST, 500, true, true));
+        enchantmentProducts.add(enchantment(Enchantment.SWIFT_SNEAK, 50, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.SOUL_SPEED, 50, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.FROST_WALKER, 50, true, false));
 
         ENCHANTMENT = new ShopPage(goldenDupe,
                 ShopPage.Category.ENCHANTMENT_BOOKS,
@@ -77,7 +76,7 @@ public class ShopMainMenu {
                 TranslationKey.of("shop.page.kits.description"),
                 kit(TranslationKey.of("product.kit.start.name"),
                                 TranslationKey.of("product.kit.start.description"),
-                        50,
+                        0,
                         Material.IRON_HELMET,
                         Material.IRON_CHESTPLATE,
                         Material.IRON_LEGGINGS,
