@@ -1,10 +1,10 @@
-package xyz.goldendupe.listeners;
+package xyz.goldendupe.gd_extras.listeners;
 
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.event.EventHandler;
-import xyz.goldendupe.GoldenDupe;
+import xyz.goldendupe.gd_extras.GoldenDupe;
 
 import java.util.ArrayList;
 import java.util.List;

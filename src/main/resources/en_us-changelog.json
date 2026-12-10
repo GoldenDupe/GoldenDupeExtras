@@ -1,0 +1,18 @@
+{
+  "last-update": "9.12.2026",
+  "chat": "<gold><bold>G<white><bold>D <gold>Change Log <dark_gray>| <click:run_command:/changelog><green><underlined>Click here </underlined><white>to view the change log! %last-update%",
+  "entry.1": [
+    "<bold><gold>Midnight Changes </bold> <gray>(8/12/2026)\n",
+    "<green><hover:show_text:'<green>Added'>+</green> <click:run_command:/shop>/shop <gray><italic>Buy enchantments, launchers, kits & permissions\n",
+    "<green><hover:show_text:'<green>Added'>+</green> <click:suggest_command:'/pay '>/pay <who> <amount> <gray><italic>Send money to another player\n",
+    "<green><hover:show_text:'<green>Added'>+</green> <click:run_command:/balance>/balance <gray><italic>Check your balance\n",
+    "<green><hover:show_text:'<green>Added'>+</green> <click:suggest_command:/withdraw >/withdraw <amount> <gray><italic>Withdraw money to a banknote\n",
+    "<green><hover:show_text:'<green>Added'>+</green> <click:run_command:/launchers>/launchers <gray><italic>View and select a launcher. (<click:run_command:/shop>/shop)\n",
+    "<green><hover:show_text:'<green>Added'>+</green> <blue>(CHAT)</blue> [item] <gray><italic>Show your item in the chat\n",
+    "<green><hover:show_text:'<green>Added'>+</green> <blue>(CHAT)</blue> [balance] <gray><italic>Show your balance in the chat\n",
+    "<green><hover:show_text:'<green>Added'>+</green> <blue>(CHAT)</blue> <obfuscated>doop> </obfuscated><gray><italic>Show a custom message in chat\n",
+    "<green><hover:show_text:'<green>Added'>+</green> Playtime rewards<gray><italic>Every hour receive money\n",
+    "<green><hover:show_text:'<green>Added'>+</green> Starter kit<gray><italic>/shop\n",
+    "<red><hover:show_text:'<red>Removed'>-</red> /enchantments <gray><italic>Enchantments are in /shop now\n"
+  ]
+}

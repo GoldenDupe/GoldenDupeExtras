@@ -15,23 +15,19 @@ import java.util.Date;
 
 public final class GoldenPlaceholderManager {
 	private static final GoldenDupe gd;
-	private static final boolean vaultExists;
 	private static final boolean luckPermsExists;
 	private static final DateFormat DATE_FORMAT = new SimpleDateFormat("hh/mm dd/MM/yyyyy");
 	private static final DecimalFormat FORMAT = new DecimalFormat("0.0");
 
 	static  {
 		gd = GoldenDupe.getPlugin(GoldenDupe.class);
-		vaultExists = gd.vaultChat() != null;
 		luckPermsExists = gd.luckPerms() != null;
 	}
 	public static Component prefixComp(Player player){
 		return LegacyComponentSerializer.legacyAmpersand().deserialize(prefix(player));
 	}
 	public static String prefix(Player player){
-		if (vaultExists && !luckPermsExists){
-			return gd.vaultChat().getPlayerPrefix(player);
-		} else if (luckPermsExists){
+		if (luckPermsExists){
 			String prefix = gd.luckPerms().getUserManager().getUser(player.getUniqueId()).getCachedData().getMetaData().getPrefix();
 			if (prefix == null) {
 				prefix = gd.luckPerms().getUserManager().getUser(player.getUniqueId()).getCachedData().getMetaData().getPrimaryGroup();
@@ -56,9 +52,7 @@ public final class GoldenPlaceholderManager {
 	public static Component prefixDisplaynameSuffix(Player player) {
 		return LegacyComponentSerializer.legacyAmpersand().deserialize(prefix(player) + LegacyComponentSerializer.legacyAmpersand().serialize(player.displayName())+suffix(player));
 	}	public static String suffix(Player player){
-		if (vaultExists && !luckPermsExists){
-			return gd.vaultChat().getPlayerPrefix(player);
-		} else if (luckPermsExists){
+		if (luckPermsExists){
 			String suffix = gd.luckPerms().getUserManager().getUser(player.getUniqueId()).getCachedData().getMetaData().getSuffix();
 			if (suffix == null) {
 				suffix = gd.luckPerms().getUserManager().getUser(player.getUniqueId()).getCachedData().getMetaData().getPrimaryGroup();

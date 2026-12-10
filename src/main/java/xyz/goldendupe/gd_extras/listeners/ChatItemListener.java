@@ -1,4 +1,4 @@
-package xyz.goldendupe.listeners;
+package xyz.goldendupe.gd_extras.listeners;
 
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
@@ -10,7 +10,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import xyz.goldendupe.GoldenDupe;
+import xyz.goldendupe.gd_extras.GoldenDupe;
 
 import java.util.regex.Pattern;
 
