@@ -47,8 +47,19 @@ public class Product {
         this.buyEffect = buyEffect;
         this.canBuy = canBuy;
     }
+    public static @NonNull Product itemProduct(GoldenDupe goldenDupe, ShopPage.Category category, String name, double cost, ItemStack item) {
+        return itemProduct(goldenDupe, category, name, cost, item, false);
+    }
     @Contract("_, _, _, _, _, _ -> new")
-    public static @NonNull Product itemProduct(GoldenDupe goldenDupe, ShopPage.Category category, TranslationKey title, TranslationKey description, double cost, ItemStack item){
+    public static @NonNull Product itemProduct(GoldenDupe goldenDupe, ShopPage.Category category, TranslationKey title, TranslationKey description, double cost, ItemStack item) {
+        return itemProduct(goldenDupe, category, title, description, cost, item, false);
+    }
+
+    public static @NonNull Product itemProduct(GoldenDupe goldenDupe, ShopPage.Category category, String name, double cost, ItemStack item, boolean undupable) {
+        return itemProduct(goldenDupe, category, TranslationKey.of("product."+name+".name"), TranslationKey.of("product."+name+".description"), cost, item, undupable);
+    }
+    @Contract("_, _, _, _, _, _ -> new")
+    public static @NonNull Product itemProduct(GoldenDupe goldenDupe, ShopPage.Category category, TranslationKey title, TranslationKey description, double cost, ItemStack item, boolean undupable){
         return new Product(
                 goldenDupe,
                 category,
@@ -58,6 +69,9 @@ public class Product {
                 (p, amount)->{
                     int newAmount = item.getAmount()* amount;
                     ItemStack clone = item.clone();
+                    if (undupable){
+                        clone.editPersistentDataContainer(pdc->pdc.set(DataFlags.UNDUPABLE_PDC_KEY, true));
+                    }
                     clone.setAmount(newAmount);
                     HashMap<Integer, ItemStack> leftOver = p.getInventory().addItem(clone);
                     for (Map.Entry<Integer, ItemStack> entry : leftOver.entrySet()) {

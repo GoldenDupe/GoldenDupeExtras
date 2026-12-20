@@ -2,6 +2,7 @@ package xyz.goldendupe.gd_extras.playtime;
 
 import bet.astral.messenger.v2.placeholder.collection.PlaceholderList;
 import bet.astral.messenger.v2.translation.TranslationKey;
+import me.antritus.materialism.Materialism;
 import me.antritus.materialism.api.Cause;
 import org.bukkit.Bukkit;
 import org.bukkit.Statistic;
@@ -17,6 +18,7 @@ import xyz.goldendupe.gd_extras.messenger.GoldenPlaceholderManager;
 import java.math.BigDecimal;
 
 public class PlaytimeManager implements Listener {
+    public static final double MONEY_PER_HOUR = 200;
     private static final long TICKS_PER_HOUR = 20L * 60L * 60L; // 72,000 ticks
 
     private final GoldenDupe plugin;
@@ -68,8 +70,8 @@ public class PlaytimeManager implements Listener {
         if (hoursToGrant <= 0) {
             return;
         }
-        BigDecimal moneyToGrant = BigDecimal.valueOf(10).multiply(BigDecimal.valueOf(hoursToGrant));
-        plugin.economy().deposit(player, moneyToGrant, playtimeCause(hoursToGrant));
+        BigDecimal moneyToGrant = BigDecimal.valueOf(MONEY_PER_HOUR).multiply(BigDecimal.valueOf(hoursToGrant));
+        Materialism.instance().getEconomy().deposit(player, moneyToGrant, playtimeCause(hoursToGrant));
         PlaceholderList placeholders = new PlaceholderList();
         placeholders.add("playtime", totalHours);
         placeholders.add(GoldenPlaceholderManager.doublePlaceholder("reward", moneyToGrant.doubleValue()));

@@ -12,6 +12,7 @@ import bet.astral.messenger.v2.translation.TranslationKey;
 import bet.astral.messenger.v3.minecraft.paper.PaperMessenger;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ItemLore;
+import me.antritus.materialism.Materialism;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -34,58 +35,64 @@ import xyz.goldendupe.gd_extras.messenger.GoldenPlaceholderManager;
 
 import java.net.InetSocketAddress;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 
 import static xyz.goldendupe.gd_extras.utils.HeadUtils.updateHeadNoFetch;
 
-@IgnoreMeListenerSearcher
 public class DeathHeadListener implements GDListener, Listener {
     private static FluffyCombat fluffyCombat;
     private static GoldenDupe goldenDupe;
 
+    private static final double BASE_REWARD_MIN = 25.0;
+    private static final double BASE_REWARD_MAX = 75.0;
+    private static final float INSTANT_REWARD_SHARE = 0.1f;
+    private static final float MIN_MULTIPLIER = 0.05f;
+    private static final float MAX_MULTIPLIER = 15.0f;
+
+    /**
+     * Positive multipliers stack additively on top of the 1.0x base.
+     * Negative multipliers act as percentage reductions (e.g. -0.25f = -25% of total)
+     * so death streaks dampen even high-kill victims and prevent alt-farming.
+     */
     public static List<Multipliers> MULTIPLIERS = new ArrayList<>(List.of(
             new Multipliers(
                     Statistics.KILLS_GLOBAL,
-                    new RangeMultiplier(10, 20,     0.0f,   0.10f),
-                    new RangeMultiplier(21, 50,     0.10f,  0.20f),
-                    new RangeMultiplier(51, 100,    0.3f,  0.5f),
-                    new RangeMultiplier(101, 500,   0.5f,  3f),
-                    new RangeMultiplier(501, 1000,  3f,  4.5f),
-                    new RangeMultiplier(1001, 2000,  5,  7),
-                    new RangeMultiplier(2001, 10000, 7,  100)
-                    ),
+                    new RangeMultiplier(1, 10,      0.05f,  0.25f),
+                    new RangeMultiplier(10, 50,     0.25f,  0.75f),
+                    new RangeMultiplier(50, 150,    0.75f,  1.50f),
+                    new RangeMultiplier(150, 500,   1.50f,  2.75f),
+                    new RangeMultiplier(500, 1500,  2.75f,  4.00f),
+                    new RangeMultiplier(1500, 5000, 4.00f,  5.50f)
+            ),
             new Multipliers(
                     Statistics.DEATHS_GLOBAL,
-                    new RangeMultiplier(10, 20,     -0.0f,   -0.10f),
-                    new RangeMultiplier(21, 50,     -0.10f,  -0.20f),
-                    new RangeMultiplier(51, 100,    -0.3f,  -0.5f),
-                    new RangeMultiplier(101, 250,   -0.5f,  -0.75f),
-                    new RangeMultiplier(251, 500,   -0.75f,  -1.25f),
-                    new RangeMultiplier(501, 1000,  -1.25f,  -2.50f),
-                    new RangeMultiplier(1001, 2000,  -2.5f,  -5f),
-                    new RangeMultiplier(2001, 10000, -5f,  -500f)
+                    new RangeMultiplier(10, 50,     -0.03f, -0.10f),
+                    new RangeMultiplier(50, 200,    -0.10f, -0.20f),
+                    new RangeMultiplier(200, 1000,  -0.20f, -0.30f),
+                    new RangeMultiplier(1000, 5000, -0.30f, -0.40f)
             ),
             new Multipliers(
                     Statistics.STREAK_KILLS,
-                    new RangeMultiplier(5, 100,     0.05f,   2f),
-                    new RangeMultiplier(101, 200,   2f,  4f),
-                    new RangeMultiplier(201, 500,   4,  7f),
-                    new RangeMultiplier(501, 1000,  7,  10f),
-                    new RangeMultiplier(1001, 10000, 10f,  100)
+                    new RangeMultiplier(2, 5,       0.20f,  0.65f),
+                    new RangeMultiplier(5, 15,      0.65f,  1.85f),
+                    new RangeMultiplier(15, 35,     1.85f,  3.50f),
+                    new RangeMultiplier(35, 75,     3.50f,  5.50f),
+                    new RangeMultiplier(75, 200,    5.50f,  8.00f)
             ),
             new Multipliers(
                     Statistics.STREAK_DEATHS,
-                    new RangeMultiplier(5, 9,     -0.2f,   -1f),
-                    new RangeMultiplier(10, 100,     -1f,  -10f),
-                    new RangeMultiplier(200, 500,   -0.75f,  -50f),
-                    new RangeMultiplier(201, 10000, -5f,  -50000f)
+                    new RangeMultiplier(2, 4,       -0.15f, -0.35f),
+                    new RangeMultiplier(4, 8,       -0.35f, -0.65f),
+                    new RangeMultiplier(8, 15,      -0.65f, -0.85f),
+                    new RangeMultiplier(15, 30,     -0.85f, -0.95f)
             ),
             new Multipliers(
                     Statistics.KILLS_NAKED_PLAYER_SINCE_DEATH,
-                    new RangeMultiplier(1, 50, 0, 0.75f),
-                    new RangeMultiplier(51, 200, 0.75f, 2.5f),
-                    new RangeMultiplier(201, 500, 2.5f, 5.5f)
+                    new RangeMultiplier(1, 5,       0.15f,  0.60f),
+                    new RangeMultiplier(5, 20,      0.60f,  1.75f),
+                    new RangeMultiplier(20, 50,     1.75f,  3.00f),
+                    new RangeMultiplier(50, 150,    3.00f,  4.50f)
             )
     ));
 
@@ -107,14 +114,17 @@ public class DeathHeadListener implements GDListener, Listener {
         if (isSameVictim(victim, damager)) {
             return;
         }
-        /*
         if (isSameIp(victim, damager)) {
             return;
         }
-         */
+
+        StatisticAccount account = fluffyCombat.getStatisticManager().get(victim.getUniqueId());
+        if (account.getStatistic(Statistics.STREAK_DEATHS) >= 6) {
+            return;
+        }
 
         final double realReward = reward(victim, damager);
-        double leftOverReward = instantReward(victim, damager, realReward, 0.1f);
+        double leftOverReward = instantReward(victim, damager, realReward, INSTANT_REWARD_SHARE);
         double bounty = 0;
 
         Head head = new Head(victim, damager, leftOverReward, bounty);
@@ -236,35 +246,45 @@ public class DeathHeadListener implements GDListener, Listener {
     }
 
     private double instantReward(final Player victim, final OfflinePlayer player, final double reward, final float takeMultiplier) {
-        double modifiedReward = reward * takeMultiplier;
+        double modifiedReward = roundCurrency(reward * takeMultiplier);
 
-        goldenDupe.economy().deposit(player, modifiedReward, Causes.kill(victim));
+        Materialism.instance().getEconomy().deposit(player, modifiedReward, Causes.kill(victim));
 
-        return reward - modifiedReward;
+        return roundCurrency(Math.max(0.0, reward - modifiedReward));
     }
 
-    public static double reward(Player victim, OfflinePlayer damager){
-        StatisticAccount account = fluffyCombat.getStatisticManager().get(victim);
+    public static float calculateMultiplier(@Nullable StatisticAccount account) {
+        if (account == null) {
+            return 1.0f;
+        }
 
-        float multiplier = 1.0f;
+        float additiveBonus = 0.0f;
+        float penaltyFactor = 1.0f;
+
         for (Multipliers multipliers : MULTIPLIERS) {
-            Statistic statistic = multipliers.statistic;
-            int value = account.getStatistic(statistic);
-            if (multipliers.hasAnythingInRange(value)) {
-                float multiplierMath = Objects.requireNonNull(multipliers.getInRange(value))
-                        .getMultiplier(value);
-
-                multiplier+=multiplierMath;
+            int value = account.getStatistic(multipliers.statistic);
+            float statMultiplier = multipliers.getMultiplier(value);
+            if (statMultiplier >= 0.0f) {
+                additiveBonus += statMultiplier;
+            } else {
+                penaltyFactor *= Math.clamp(1.0f + statMultiplier, 0.0f, 1.0f);
             }
         }
 
-        final double rewardUnmodified = GoldenDupe.RANDOM.nextInt(10, 30);
-        double modifiedReward = rewardUnmodified * multiplier;
+        float totalMultiplier = (1.0f + additiveBonus) * penaltyFactor;
+        return Math.clamp(totalMultiplier, MIN_MULTIPLIER, MAX_MULTIPLIER);
+    }
 
-        if (modifiedReward < 0 ){
-            modifiedReward = 0;
-        }
-        return modifiedReward;
+    public static double reward(Player victim, OfflinePlayer damager) {
+        StatisticAccount account = fluffyCombat.getStatisticManager().get(victim);
+        float multiplier = calculateMultiplier(account);
+
+        final double rewardUnmodified = GoldenDupe.RANDOM.nextDouble(BASE_REWARD_MIN, BASE_REWARD_MAX);
+        return roundCurrency(Math.max(0.0, rewardUnmodified * multiplier));
+    }
+
+    private static double roundCurrency(double amount) {
+        return Math.round(amount * 100.0) / 100.0;
     }
 
     /**
@@ -320,20 +340,35 @@ public class DeathHeadListener implements GDListener, Listener {
     public static class Multipliers {
         private final Statistic statistic;
         private final List<RangeMultiplier> multipliers;
-
+        @Nullable
+        private final RangeMultiplier highestRange;
 
         public Multipliers(Statistic statistic, RangeMultiplier... multipliers) {
             this.statistic = statistic;
             this.multipliers = List.of(multipliers);
+            this.highestRange = this.multipliers.stream()
+                    .max(Comparator.comparingInt(range -> range.to))
+                    .orElse(null);
         }
 
         public boolean hasAnythingInRange(int value) {
-            return multipliers.stream().filter(multiplier -> multiplier.isWithinRange(value)).findFirst().isPresent();
+            return getInRange(value) != null;
         }
 
         @Nullable
         public RangeMultiplier getInRange(int value) {
             return multipliers.stream().filter(multiplier -> multiplier.isWithinRange(value)).findFirst().orElse(null);
+        }
+
+        public float getMultiplier(int value) {
+            RangeMultiplier inRange = getInRange(value);
+            if (inRange != null) {
+                return inRange.getMultiplier(value);
+            }
+            if (highestRange != null && value > highestRange.to) {
+                return highestRange.maxMultiplier;
+            }
+            return 0.0f;
         }
     }
 

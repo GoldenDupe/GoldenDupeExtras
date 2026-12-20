@@ -11,29 +11,34 @@ import com.google.gson.Gson;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import me.antritus.materialism.Materialism;
-import me.antritus.materialism.api.Economy;
 import me.lucko.spark.api.Spark;
 import net.luckperms.api.LuckPerms;
 import net.luckperms.api.LuckPermsProvider;
-import net.megavex.scoreboardlibrary.api.ScoreboardLibrary;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.Listener;
+import org.bukkit.generator.ChunkGenerator;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfoList;
 import io.github.classgraph.ScanResult;
+import org.jspecify.annotations.Nullable;
+import xyz.goldendupe.gd_extras.customitems.CustomItemManager;
+import xyz.goldendupe.gd_extras.customitems.enchants.BootstrapEnchantment;
 import xyz.goldendupe.gd_extras.database.PlayerDatabase;
 import xyz.goldendupe.gd_extras.listeners.GDListener;
 import xyz.goldendupe.gd_extras.listeners.IgnoreMeListenerSearcher;
 import xyz.goldendupe.gd_extras.messenger.GoldenMessenger;
 import xyz.goldendupe.gd_extras.playtime.PlaytimeManager;
 import xyz.goldendupe.gd_extras.utils.Timer;
+import xyz.goldendupe.gd_extras.world.IslandLoot;
+import xyz.goldendupe.gd_extras.world.IslandVoidGenerator;
 
 import java.io.*;
 import java.lang.reflect.Constructor;
@@ -44,9 +49,8 @@ import static xyz.goldendupe.gd_extras.utils.Resource.loadResourceAsTemp;
 import static xyz.goldendupe.gd_extras.utils.Resource.loadResourceToFile;
 
 public final class GoldenDupe extends JavaPlugin {
-    public static int LATEST_CHANGE_LOG = 2;
+    public static int LATEST_CHANGE_LOG = 5;
     @Getter
-    private ScoreboardLibrary scoreboardLibrary;
     public static Spark spark;
     public static final String DISCORD = "https://discord.gg/DabTg3wVGQ";
     private static GoldenDupe instance;
@@ -57,12 +61,12 @@ public final class GoldenDupe extends JavaPlugin {
     public final NamespacedKey KEY_UNDUPABLE = new NamespacedKey(this, "undupable");
     private GoldenMessenger messenger;
     private YamlConfiguration config;
-    private Economy economy = null;
     private LuckPerms luckPerms = null;
     // Do NOT reset
     @Getter(AccessLevel.PUBLIC)
     private final Timer startTimer = new Timer();
     private List<InitAfterBootstrap> initAfterBootstraps;
+    public CustomItemManager customItemManager;
 
     PlayerDatabase playerDatabase = new PlayerDatabase();
 
@@ -91,6 +95,10 @@ public final class GoldenDupe extends JavaPlugin {
         // Disable throwing of exception in the builder to enable legacy titles
         InventoryGUIBuilder.throwExceptionIfMessengerNull = false;
 
+        BootstrapEnchantment.registerPlugin(this);
+
+        customItemManager = new CustomItemManager(this);
+
         // TODO
         new PlaytimeManager(this);
 
@@ -101,7 +109,6 @@ public final class GoldenDupe extends JavaPlugin {
         initAfterBootstraps.forEach(InitAfterBootstrap::init);
 
         getLogger().info("Hooking into Materialism");
-        economy = Materialism.instance().getEconomy();
 
 
         getLogger().info("Trying to find LuckPerms hook");
@@ -151,6 +158,18 @@ public final class GoldenDupe extends JavaPlugin {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public @Nullable ChunkGenerator getDefaultWorldGenerator(String worldName, @Nullable String id) {
+        return new IslandVoidGenerator(this, this::rollIslandChest);
+    }
+    private List<ItemStack> rollIslandChest(IslandLoot.Tier tier, Random random) {
+        return switch (tier) {
+            case BASIC -> List.of(ItemStack.of(Material.COPPER_SWORD));
+            case EPIC -> List.of(ItemStack.of(Material.GOLDEN_SWORD));
+            case LEGENDARY -> List.of(ItemStack.of(Material.NETHERITE_SWORD));
+        };
     }
 
     // Updated it with fewer reflections
@@ -315,10 +334,6 @@ public final class GoldenDupe extends JavaPlugin {
 
     public GoldenMessenger messenger() {
         return messenger;
-    }
-
-    public Economy economy() {
-        return economy;
     }
 
     public LuckPerms luckPerms() {

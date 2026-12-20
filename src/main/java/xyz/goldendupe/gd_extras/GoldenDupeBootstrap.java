@@ -25,6 +25,7 @@ import org.incendo.cloud.minecraft.extras.AudienceProvider;
 import org.incendo.cloud.minecraft.extras.MinecraftExceptionHandler;
 import org.incendo.cloud.suggestion.FilteringSuggestionProcessor;
 import org.jetbrains.annotations.NotNull;
+import xyz.goldendupe.gd_extras.customitems.enchants.BootstrapEnchantment;
 import xyz.goldendupe.gd_extras.messenger.GoldenMessenger;
 import xyz.goldendupe.gd_extras.messenger.Translations;
 import xyz.goldendupe.gd_extras.utils.FileUtils;
@@ -101,6 +102,8 @@ public class GoldenDupeBootstrap implements PluginBootstrap {
 		MinecraftExceptionHandler.create(senderAudienceProvider).decorator(t->getComponent(Translations.COMMAND_MANAGER_INVALID_ARGUMENT, Placeholder.of("value", t))).defaultArgumentParsingHandler().registerTo(commandRegister.getCommandManager());
 		MinecraftExceptionHandler.create(senderAudienceProvider).decorator(t->getComponent(Translations.COMMAND_MANAGER_INTERNAL_EXCEPTION, Placeholder.of("value", t))).defaultCommandExecutionHandler().registerTo(commandRegister.getCommandManager());
 		 */
+
+		BootstrapEnchantment.registerBoostrap(bootstrapContext);
     }
 	public LanguageSource source(Messenger messenger, File file) throws IOException {
 		return FileLanguageSource.gson(messenger, Locale.US, file, MiniMessage.miniMessage());

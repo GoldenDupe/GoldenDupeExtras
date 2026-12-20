@@ -11,6 +11,7 @@ import bet.astral.guiman.gui.builders.InventoryGUIBuilder;
 import bet.astral.guiman.utils.ChestRows;
 import bet.astral.messenger.v2.placeholder.collection.PlaceholderList;
 import bet.astral.messenger.v2.translation.TranslationKey;
+import me.antritus.materialism.Materialism;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.enchantments.Enchantment;
@@ -31,7 +32,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
-@Cloud
+//@Cloud
 public class EnchantmentsCommand extends GDCloudCommand implements InitAfterBootstrap {
     private List<Entry> enchantments = new ArrayList<>();
 
@@ -131,7 +132,7 @@ public class EnchantmentsCommand extends GDCloudCommand implements InitAfterBoot
                     return;
                 }
 
-                double currentBalance = goldenDupe().economy().getBalance(player);
+                double currentBalance = Materialism.instance().getEconomy().getBalance(player);
                 double cost = entry.getCost(nextLevel);
                 boolean canAfford = entry.hasEnoughBalance(player, nextLevel);
 
@@ -156,7 +157,7 @@ public class EnchantmentsCommand extends GDCloudCommand implements InitAfterBoot
                     }
 
                     // Use materialism economy over vault
-                    goldenDupe().economy().withdraw(player, cost, Causes.buyEnchantment(entry.enchantment));
+                    Materialism.instance().getEconomy().withdraw(player, cost, Causes.buyEnchantment(entry.enchantment));
 
                     currentModifiableEnchantmentLevel.set(item.getEnchantmentLevel(entry.enchantment));
 
@@ -261,7 +262,7 @@ public class EnchantmentsCommand extends GDCloudCommand implements InitAfterBoot
         }
 
         public boolean hasEnoughBalance(Player player, int tier) {
-            return GoldenDupe.instance().economy().has(player, getCost(tier));
+            return Materialism.instance().getEconomy().has(player, getCost(tier));
         }
 
         public boolean isCompatible(Enchantment enchantment) {

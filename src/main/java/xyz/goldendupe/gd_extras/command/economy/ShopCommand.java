@@ -9,6 +9,7 @@ import org.incendo.cloud.paper.PaperCommandManager;
 import xyz.goldendupe.gd_extras.GoldenDupeCommandRegister;
 import xyz.goldendupe.gd_extras.command.cloud.GDCloudCommand;
 import xyz.goldendupe.gd_extras.economy.shop.ShopMainMenu;
+import xyz.goldendupe.gd_extras.economy.shop.ShopPage;
 import xyz.goldendupe.gd_extras.utils.MemberType;
 
 @Cloud
@@ -27,6 +28,24 @@ public class ShopCommand extends GDCloudCommand implements InitAfterBootstrap {
                         })
         );
         root.register();
+
+        command("kit",
+                Description.of("Opens the kits shop"), b ->
+                        b.senderType(Player.class)
+                                .permission(MemberType.DEFAULT.cloudOf("shop"))
+                                .handler(context->{
+                                    shopMainMenu.open(context.sender(), ShopPage.Category.KITS);
+                                }), "kits"
+        ).register();
+
+        command("enchantments",
+                Description.of("Opens the enchantment shop"), b ->
+                        b.senderType(Player.class)
+                                .permission(MemberType.DEFAULT.cloudOf("shop"))
+                                .handler(context->{
+                                    shopMainMenu.open(context.sender(), ShopPage.Category.ENCHANTMENT_BOOKS);
+                                }), "enchants"
+        ).register();
     }
 
     @Override

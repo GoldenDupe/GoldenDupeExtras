@@ -29,7 +29,6 @@ public class ChangeLogListener implements GDListener, Listener {
                 .messenger()
                 .message(
                         event.getPlayer(),
-                        Delay.ofTicks(10),
                         TranslationKey.of("change-log.chat"),
                         Placeholder.of("last-update", goldenDupe.messenger().parseComponent(TranslationKey.of("change-log.latest"),
                                 goldenDupe.messenger().getLocale(), ComponentType.CHAT)));

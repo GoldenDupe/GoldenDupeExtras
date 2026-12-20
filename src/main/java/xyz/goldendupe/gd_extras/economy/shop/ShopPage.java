@@ -9,6 +9,7 @@ import bet.astral.messenger.v2.component.ComponentType;
 import bet.astral.messenger.v2.placeholder.collection.PlaceholderList;
 import bet.astral.messenger.v2.translation.TranslationKey;
 import lombok.Getter;
+import me.antritus.materialism.Materialism;
 import me.antritus.materialism.api.Economy;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -186,7 +187,7 @@ public class ShopPage {
                     }
 
 
-                    Economy economy = goldenDupe.economy();
+                    Economy economy = Materialism.instance().getEconomy();
                     double balance = economy.getBalance(player);
                     BigDecimal cost = new BigDecimal(product.getCost()).multiply(BigDecimal.valueOf(amount));
                     if (balance < cost.doubleValue()) {
@@ -210,6 +211,7 @@ public class ShopPage {
         ENCHANTMENT_BOOKS(Material.ENCHANTED_BOOK),
         PERMISSIONS(Material.PAPER),
         KITS(Material.RED_SHULKER_BOX),
+        CUSTOM_ITEM(Material.BLAZE_ROD)
 
         ;
         private final Material material;

@@ -4,6 +4,8 @@ import bet.astral.cloudplusplus.annotations.Cloud;
 import bet.astral.messenger.v2.delay.Delay;
 import bet.astral.messenger.v2.placeholder.collection.PlaceholderList;
 import bet.astral.messenger.v2.translation.TranslationKey;
+import me.antritus.materialism.Materialism;
+import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -95,7 +97,7 @@ public class SellHeadCommand extends GDCloudCommand {
 
             inventory.removeItem(itemStack);
 
-            goldenDupe().economy().deposit(player, value,
+            Materialism.instance().getEconomy().deposit(player, value,
                     Causes.sellHead(
                             bountyValue,
                             sellValue

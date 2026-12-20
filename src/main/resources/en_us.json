@@ -114,6 +114,7 @@
   "shop.page.permission.description": "<!i><yellow>Donator permissions",
   "shop.product.description": "<!i><white>%description%\n<dark_gray> | <yellow>Cost: <white>%cost%",
   "shop.buy.success": "<green>Purchase Successful!",
+  "shop.buy.not-enough-money": "<red>You do not have enough money to buy this.",
   "shop.product.buy.not-enough-space": "<red>You do not have enough space to buy this.",
   "shop.product.one-time-purchase-only": "<red>This item can be only bought a single time",
   "shop.product.buy.amount.title": "<white>Buy <green>%amount%x",
@@ -163,6 +164,21 @@
   "shop.page.kits.description": "<!i><gray>Basic item kits",
   "product.kit.start.name": "Starter Kit",
   "product.kit.start.description": "<!i><gray>Basic starting gear.\n  Iron armor, iron tools, shield, food and blocks",
+  "product.kit.enchantment.name": "Enchantment Kit",
+  "product.kit.enchantment.description": "<!i><gray>Items required for enchantment.\n  Enchanting table, Bookshelves, Anvils, Grindstones, Lapis, Bottle o' Enchanting andd..... Books",
+
+  "shop.page.custom_items.title": "<white>Custom Items",
+  "shop.page.custom_items.description": "<!i><yellow>Special custom items\n<white>Click to open",
+  "product.dynamite.name": "<gold>Dynamite",
+  "product.dynamite.description": "<!i><gray>Right-click to launch a volley of primed TNT forward!\n<red>Do note this <underlined>item<!underlined> is undupable.",
+  "product.grapplinghook.name": "<aqua>Grappling Hook",
+  "product.grapplinghook.description": "<!i><gray>Right-click to launch yourself forward! (10 uses)\n<red>Do note this <underlined>item<!underlined> is undupable.",
+  "product.natureshield.name": "<dark_green>Nature Shield",
+  "product.natureshield.description": "<!i><gray>Temporarily grants 4 extra hearts and Regeneration II,\n<gray>but also applies Slowness and Glowing.\n<red>Do note this <underlined>item<!underlined> is undupable.",
+  "product.sonicfeather.name": "<blue>Sonic's Feather",
+  "product.sonicfeather.description": "<!i><gray>Right-click for a burst of enhanced Speed to escape danger!\n<red>Do note this <underlined>item<!underlined> is undupable.",
+  "product.jetpack.name": "<gray>Jetpack",
+  "product.jetpack.description": "<!i><gray>Right-click to blast upward and escape near-death situations!\n<red>Do note this <underlined>item<!underlined> is undupable.",
 
   "hat.success": "<green>Placed your item as your hat!",
   "hat.incompatible": "<red>Cannot place your item as your hat.",
@@ -175,6 +191,25 @@
   "bindinghat.set": "<red>Made your item cursed",
   "bindinghat.unset": "<green>Removed the curse of the hat",
 
-  "chat.balance": "<green>Balance <white>$%amount%"
+  "chat.balance": "<green>Balance <white>$%amount%",
 
+  "new-player": [
+    "\n",
+    "<white>Welcome to <gold><bold>Golden<white><bold>Dupe</bold>\n",
+    "What you can do in this server:\n",
+    "<dark_gray> » <white>Dupe your items using /dupe\n",
+    "<dark_gray> » <white>Receive random items every 20 seconds. Execute /items to toggle this\n",
+    "<dark_gray> » <white>Create or join a clan using /clan\n",
+    "<dark_gray> » <white>Create a base. <gray><italic>(Suggestion: Use a flying machine to fly outward to be better protected)\n",
+    "<dark_gray> » <white>Grief bases\n",
+    "<dark_gray> » <white><rainbow>Have fun and make new friends</rainbow>\n",
+    "<dark_gray> » <white>Money is granted every hour of playtime.\n",
+    "<dark_gray> » <white>You receive money from kills and player heads.\n",
+    "<dark_gray> » <white>Use /store to buy perks, kits, enchantments.\n",
+    "\n",
+    "You've been granted <yellow>$400</yellow> and <green>Starter Kit</green>\n"
+  ],
+
+  "reward.14-12-2026": "<white>Thank you for playing <gold><bold>Golden</gold><white><bold>Dupe</white>! You've been granted <yellow>$500</yellow>.",
+  "reward.christmas": "<white>Christmas 2026\n<green>You've been granted <yellow>$5000</yellow> and a custom christmas prefix for 5 days!"
 }

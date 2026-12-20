@@ -1,11 +1,36 @@
 {
-  "change-log.latest": "<gold>Economy changes <gray>(<hover:show_text:'American: 12/10/2026'>10/12/2026</hover>)",
+  "change-log.latest": "<gold>Christmas & Shop Changes <gray>(<hover:show_text:'American: 12/20/2026'>20/12/2026</hover>)",
   "change-log.chat": "<gold><bold>Change Log</bold> <dark_gray>| <click:run_command:/changelog><green><underlined>Click here</green> <white>to view the change log! Latest entry: %last-update%",
+  "change-log.entry.5": [
+    "<bold><gold>Christmas & Shop Changes </bold> <gray>(<hover:show_text:'American: 12/20/2026'>20/12/2026</hover>)\n",
+    "<blue><hover:show_text:'<blue>Granted'><obfuscated>?</obfuscated></blue> Christmas reward: <green>$5000</green> and a 5-day custom Christmas prefix for logging in during Christmas!\n",
+    "<green><hover:show_text:'<green>Added'>+</green> Custom items in <click:run_command:'/shop'><hover:show_text:'Click to view the shop'>/shop</hover></click> <gray><italic>Dynamite, Grappling Hook, Nature Shield, Sonic's Feather & Jetpack\n",
+    "<blue><hover:show_text:'<blue>Changed'>#</blue> Increased <click:run_command:'/shop'><hover:show_text:'Click to view the shop'>/shop</hover></click> prices <gray><italic>Increased enchantment book prices ($50 -> $500, Wind Burst $500 -> $2000)\n"
+  ],
+  "change-log.entry.4": [
+    "<bold><gold>Basic Patches </bold> <gray>(<hover:show_text:'American: 12/14/2026'>14/12/2026</hover>)\n",
+    "<blue><hover:show_text:'<blue>Granted'><obfuscated>?</obfuscated></blue> <green>$500</green> has been granted to everyone who has joined before <hover:show_text:'American: 12/14/2026'>14/12/2026</hover>\n",
+    "<green><hover:show_text:'<green>Added'>+</green> New player information <gray><italic>Shown to the new player at login\n",
+    "<green><hover:show_text:'<green>Added'>+</green> New enchantment kit <gray><italic><click:run_command:'/shop'><hover:show_text:'Click to view the shop>/shop\n",
+    "<green><hover:show_text:'<green>Added'>+</green> /kits, /enchantments <gray><italic>Opens the enchantments and kits category from the shop\n",
+    "<blue><hover:show_text:'<blue>Changed'>#</blue> Playtime reward increase <red>$50</red> -> <green>$200</green> <gray><italic>Playtime is granted every hour\n",
+    "<blue><hover:show_text:'<pink>Fixed'>#</pink> Fixed cooldowns <gray><italic>You can no longer eat million golden apples in row\n",
+    "<red><hover:show_text:'<red>Removed'>-</red> Broken bounties <gray><italic>This shouldn't have been there oopsies\n",
+    "<red>If you encounter issues with combat tags or anything combat related make a ticket in the discord about it."
+  ],
+  "change-log.entry.3": [
+    "<bold><gold>Combat Changes </bold> <gray>(<hover:show_text:'American: 12/11/2026'>11/12/2026</hover>)\n",
+    "<green><hover:show_text:'<green>Added'>+</green> Heads from kills <gray><italic>Kills make player drop a head with a value now. These heads have a multiplier based on the statistics of the victim. If the victim has high kills -> the multiplier is higher. If kills are really high -> lower multiplier.\n",
+    "<blue><hover:show_text:'<blue>Changed'>#</blue> Combat Timer <gray><italic>More statistics are now tracked\n",
+    "<red><hover:show_text:'<red>Removed'>-</red> Previous death rewards <gray><italic>This is handled by player heads now\n",
+    "<red>If you encounter issues with combat tags or anything combat related make a ticket in the discord about it. If there is an admin online message them about it"
+  ],
   "change-log.entry.2": [
     "<bold><gold>Economy Changes </bold> <gray>(<hover:show_text:'American: 12/10/2026'>10/12/2026</hover>)\n",
     "<green><hover:show_text:'<green>Added'>+</green> Money from kills <gray><italic>Random amount of money from $10-20\n",
     "<blue><hover:show_text:'<blue>Changed'>#</blue> Lowered <click:run_command:/shop>/shop</click> prices <gray><italic>Lowered prices of every enchantment in the shop\n",
     "<blue><hover:show_text:'<blue>Changed'>#</blue> Made starter kit free <gray><italic>Receive the kit from <click:run_command:/shop>/shop\n",
+    "<blue><hover:show_text:'<blue>Changed'>#</blue> Playtime reward <red>$10</red> -> <green>$50</green> <gray><italic>Playtime reward is granted every hour\n",
     "<green><hover:show_text:'<green>Added'>+</green> Change log information <gray><italic>Displays the changes to the server\n"
   ],
   "change-log.entry.1": [

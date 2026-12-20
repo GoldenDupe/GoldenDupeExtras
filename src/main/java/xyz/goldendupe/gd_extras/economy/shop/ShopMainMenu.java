@@ -12,8 +12,12 @@ import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import xyz.goldendupe.gd_extras.DataFlags;
 import xyz.goldendupe.gd_extras.GoldenDupe;
 import xyz.goldendupe.gd_extras.command.donator.launchers.LauncherCommand;
+import xyz.goldendupe.gd_extras.customitems.CustomItemHandler;
+import xyz.goldendupe.gd_extras.customitems.CustomItemManager;
+import xyz.goldendupe.gd_extras.customitems.items.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,6 +28,22 @@ public class ShopMainMenu {
     private final ShopPage ENCHANTMENT;
     private final ShopPage PERMISSIONS;
     private final ShopPage KITS;
+    private final ShopPage CUSTOM_ITEMS;
+    public static final Product STARTER_KIT = kit(TranslationKey.of("product.kit.start.name"),
+            TranslationKey.of("product.kit.start.description"),
+            0,
+            Material.IRON_HELMET,
+            Material.IRON_CHESTPLATE,
+            Material.IRON_LEGGINGS,
+            Material.IRON_BOOTS,
+            Material.IRON_SWORD,
+            Material.IRON_AXE,
+            Material.IRON_PICKAXE,
+            Material.SHIELD,
+            Material.COOKED_BEEF,
+            Material.COBBLESTONE,
+            Material.OAK_WOOD
+    );
 
     public ShopMainMenu(GoldenDupe goldenDupe) {
         this.goldenDupe = goldenDupe;
@@ -32,13 +52,13 @@ public class ShopMainMenu {
 
         ArrayList<Product> enchantmentProducts = new ArrayList<>();
 
-        enchantmentProducts.add(enchantment(Enchantment.MENDING, 50, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.MENDING, 500, true, false));
         enchantmentProducts.add(enchantment(Enchantment.BINDING_CURSE, 10, true, false));
         enchantmentProducts.add(enchantment(Enchantment.VANISHING_CURSE, 10, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.WIND_BURST, 500, true, true));
-        enchantmentProducts.add(enchantment(Enchantment.SWIFT_SNEAK, 50, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.SOUL_SPEED, 50, true, false));
-        enchantmentProducts.add(enchantment(Enchantment.FROST_WALKER, 50, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.WIND_BURST, 2000, true, true));
+        enchantmentProducts.add(enchantment(Enchantment.SWIFT_SNEAK, 500, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.SOUL_SPEED, 500, true, false));
+        enchantmentProducts.add(enchantment(Enchantment.FROST_WALKER, 500, true, false));
 
         ENCHANTMENT = new ShopPage(goldenDupe,
                 ShopPage.Category.ENCHANTMENT_BOOKS,
@@ -74,25 +94,46 @@ public class ShopMainMenu {
                 ShopPage.Category.KITS,
                 TranslationKey.of("shop.page.kits.title"),
                 TranslationKey.of("shop.page.kits.description"),
-                kit(TranslationKey.of("product.kit.start.name"),
-                                TranslationKey.of("product.kit.start.description"),
-                        0,
-                        Material.IRON_HELMET,
-                        Material.IRON_CHESTPLATE,
-                        Material.IRON_LEGGINGS,
-                        Material.IRON_BOOTS,
-                        Material.IRON_SWORD,
-                        Material.IRON_AXE,
-                        Material.IRON_PICKAXE,
-                        Material.SHIELD,
-                        Material.COOKED_BEEF,
-                        Material.COBBLESTONE,
-                        Material.OAK_WOOD
+                STARTER_KIT,
+                kit(TranslationKey.of("product.kit.enchantment.name"),
+                        TranslationKey.of("product.kit.enchantment.description"),
+                        500,
+                        Material.ENCHANTING_TABLE,
+                        Material.BOOKSHELF,
+                        Material.ANVIL,
+                        Material.GRINDSTONE,
+                        Material.EXPERIENCE_BOTTLE,
+                        Material.LAPIS_LAZULI,
+                        Material.BOOK
                         )
         );
+
+        CUSTOM_ITEMS = new ShopPage(
+                goldenDupe,
+                ShopPage.Category.CUSTOM_ITEM,
+                TranslationKey.of("shop.page.custom_items.title"),
+                TranslationKey.of("shop.page.custom_items.description"),
+                customItem(DynamiteHandler.class, 250),
+                customItem(GrapplingHookHandler.class, 700),
+                customItem(NatureShieldHandler.class, 350),
+                customItem(SonicFeatherHandler.class, 250),
+                customItem(JetpackHandler.class, 250)
+                );
     }
 
-    public Product kit(TranslationKey title, TranslationKey description, int cost, Material... items) {
+    private Product customItem(Class<? extends CustomItemHandler> clazz, double cost) {
+        ItemStack itemStack = CustomItemManager.getHandler(clazz).createItem();
+        itemStack.editPersistentDataContainer(pdc->pdc.set(DataFlags.UNDUPABLE_PDC_KEY, true));
+        return Product.itemProduct(goldenDupe, ShopPage.
+                Category.CUSTOM_ITEM,
+                clazz.getSimpleName().replace("Handler", "").toLowerCase(),
+                cost,
+                itemStack,
+                true
+                );
+    }
+
+    public static Product kit(TranslationKey title, TranslationKey description, int cost, Material... items) {
         return kit(title, description, cost, Arrays.stream(items).map(material -> {
             ItemStack item = ItemStack.of(material);
             item.setAmount(item.getMaxStackSize());
@@ -100,16 +141,16 @@ public class ShopMainMenu {
         }).toArray(ItemStack[]::new));
     }
 
-    public Product kit(TranslationKey title, TranslationKey description, int cost, ItemStack... items) {
+    public static Product kit(TranslationKey title, TranslationKey description, int cost, ItemStack... items) {
         ItemStack shulker = ItemStack.of(Material.SHULKER_BOX);
         shulker.setData(DataComponentTypes.CONTAINER, ItemContainerContents.containerContents(
                 Arrays.stream(items).toList()
                 )
         );
         shulker.setData(DataComponentTypes.CUSTOM_NAME,
-                goldenDupe.messenger().parseComponent(title, goldenDupe.messenger().getLocale(), ComponentType.CHAT));
+                GoldenDupe.instance().messenger().parseComponent(title, GoldenDupe.instance().messenger().getLocale(), ComponentType.CHAT));
 
-        return Product.itemProduct(goldenDupe,
+        return Product.itemProduct(GoldenDupe.instance(),
                 ShopPage.Category.KITS,
                 title,
                 description,
@@ -144,6 +185,9 @@ public class ShopMainMenu {
             case KITS -> {
                 KITS.open(player);
             }
+            case CUSTOM_ITEM -> {
+                CUSTOM_ITEMS.open(player);
+            }
         }
     }
 
@@ -153,6 +197,7 @@ public class ShopMainMenu {
                 .clickable(0, shopPage(ENCHANTMENT))
                 .clickable(1, shopPage(PERMISSIONS))
                 .clickable(2, shopPage(KITS))
+                .clickable(3, shopPage(CUSTOM_ITEMS))
                 .messenger(goldenDupe.messenger())
                 .build().open(player);
         ;

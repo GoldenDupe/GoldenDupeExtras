@@ -3,6 +3,7 @@ version: '${version}'
 api-version: '26.3'
 authors: [Antritus]
 description: GoldenDupe's new engine is here!
+load: STARTUP
 #website: goldendupe.xyz
 
 # The main plugin
