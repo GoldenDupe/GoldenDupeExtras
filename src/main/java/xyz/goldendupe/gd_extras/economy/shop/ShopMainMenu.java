@@ -17,6 +17,7 @@ import xyz.goldendupe.gd_extras.GoldenDupe;
 import xyz.goldendupe.gd_extras.command.donator.launchers.LauncherCommand;
 import xyz.goldendupe.gd_extras.customitems.CustomItemHandler;
 import xyz.goldendupe.gd_extras.customitems.CustomItemManager;
+import xyz.goldendupe.gd_extras.customitems.enchants.GDEnchantment;
 import xyz.goldendupe.gd_extras.customitems.items.*;
 
 import java.util.ArrayList;
@@ -59,6 +60,11 @@ public class ShopMainMenu {
         enchantmentProducts.add(enchantment(Enchantment.SWIFT_SNEAK, 500, true, false));
         enchantmentProducts.add(enchantment(Enchantment.SOUL_SPEED, 500, true, false));
         enchantmentProducts.add(enchantment(Enchantment.FROST_WALKER, 500, true, false));
+        enchantmentProducts.add(enchantment(GDEnchantment.ARROW_EXPLOSIVE, 6000, true, true));
+        enchantmentProducts.add(enchantment(GDEnchantment.SOUL_WEIGHT, 6000, true, true));
+        enchantmentProducts.add(enchantment(GDEnchantment.REACH, 6000, true, true));
+        enchantmentProducts.add(enchantment(GDEnchantment.CHARGE, 6000, true, true));
+        enchantmentProducts.add(enchantment(GDEnchantment.KILLING_BLOW, 6000, true, true));
 
         ENCHANTMENT = new ShopPage(goldenDupe,
                 ShopPage.Category.ENCHANTMENT_BOOKS,

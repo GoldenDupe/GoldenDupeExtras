@@ -75,7 +75,7 @@ public class ChristmasListener implements GDListener, Listener {
 
         if (month == christmasMonth && isChristmasDay(day)) {
             PersistentDataContainer container = player.getPersistentDataContainer();
-            if (container.has(DataFlags.CHRISTMAS_2026_KEY)) {
+            if (container.has(DataFlags.CHRISTMAS_2026_PDC_KEY)) {
                 return;
             }
             container.set(DataFlags.CHRISTMAS_2026_PDC_KEY, true);

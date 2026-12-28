@@ -12,12 +12,14 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
+import xyz.goldendupe.gd_extras.DataFlags;
 import xyz.goldendupe.gd_extras.GoldenDupe;
 
 import java.lang.reflect.Constructor;
@@ -86,6 +88,13 @@ public class CustomItemManager implements Listener{
 
     public static CustomItemHandler getHandler(Class<? extends CustomItemHandler> clazz) {
         return handlers.get(clazz.getSimpleName());
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onEntityExplode(EntityExplodeEvent event) {
+        if (event.getEntity().getPersistentDataContainer().has(DataFlags.PLAYER_EXPLOSION_PDC_KEY)) {
+            event.blockList().clear();
+        }
     }
 
     @EventHandler

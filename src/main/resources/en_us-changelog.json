@@ -1,6 +1,15 @@
 {
-  "change-log.latest": "<gold>Christmas & Shop Changes <gray>(<hover:show_text:'American: 12/20/2026'>20/12/2026</hover>)",
+  "change-log.latest": "<gold>New Custom Enchantments </bold> <gray>(<hover:show_text:'American: 12/28/2026'>28/12/2026</hover>)",
   "change-log.chat": "<gold><bold>Change Log</bold> <dark_gray>| <click:run_command:/changelog><green><underlined>Click here</green> <white>to view the change log! Latest entry: %last-update%",
+  "change-log.entry.6": [
+    "<bold><gold>New Custom Enchantments </bold> <gray>(<hover:show_text:'American: 12/28/2026'>28/12/2026</hover>)\n",
+    "<green><hover:show_text:'<green>Added'>+</hover></green> <yellow>Explosive</yellow> <gray><italic>(Bow/Crossbow) Fires explosive TNT projectiles, unrepairable & heavy durability drain\n",
+    "<green><hover:show_text:'<green>Added'>+</hover></green> <yellow>Soul Weight</yellow> <gray><italic>(Sword) Deals bonus damage scaling with your XP level (up to +2.75 at level 275)\n",
+    "<green><hover:show_text:'<green>Added'>+</hover></green> <yellow>Reach</yellow> <gray><italic>(Sword) Increases attack reach by +0.75 blocks per level\n",
+    "<green><hover:show_text:'<green>Added'>+</hover></green> <yellow>Charge</yellow> <gray><italic>(Sword) Right-click to dash forward in the direction you're looking\n",
+    "<green><hover:show_text:'<green>Added'>+</hover></green> <yellow>Killing Blow</yellow> <gray><italic>(Axe) Executes targets dropped below 1.5 HP and restores 5 durability\n",
+    "<red><hover:show_text:'<red>Removed'>-</red> Duping in combat\n"
+  ],
   "change-log.entry.5": [
     "<bold><gold>Christmas & Shop Changes </bold> <gray>(<hover:show_text:'American: 12/20/2026'>20/12/2026</hover>)\n",
     "<blue><hover:show_text:'<blue>Granted'><obfuscated>?</obfuscated></blue> Christmas reward: <green>$5000</green> and a 5-day custom Christmas prefix for logging in during Christmas!\n",

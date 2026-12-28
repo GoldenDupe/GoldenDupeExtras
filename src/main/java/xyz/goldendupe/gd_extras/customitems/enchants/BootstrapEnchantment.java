@@ -13,6 +13,7 @@ import xyz.goldendupe.gd_extras.customitems.enchants.weapon.axe.KillingBlowEncha
 import xyz.goldendupe.gd_extras.customitems.enchants.weapon.sword.ChargeEnchantment;
 import xyz.goldendupe.gd_extras.customitems.enchants.weapon.sword.LegacyEnchantment;
 import xyz.goldendupe.gd_extras.customitems.enchants.weapon.sword.ReachEnchantment;
+import xyz.goldendupe.gd_extras.customitems.enchants.weapon.sword.SoulWeightEnchantment;
 
 import java.lang.reflect.Field;
 
@@ -34,6 +35,7 @@ public final class BootstrapEnchantment {
     public static final LegacyEnchantment LEGACY = new LegacyEnchantment();
     public static final ReachEnchantment REACH = new ReachEnchantment();
     public static final ChargeEnchantment CHARGE = new ChargeEnchantment();
+    public static final SoulWeightEnchantment SOUL_WEIGHT = new SoulWeightEnchantment();
 
     public static void registerBoostrap(BootstrapContext context) {
         logger.info("Registering bootstrap enchantmentss");

@@ -9,6 +9,7 @@ import org.bukkit.World;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.EquipmentSlotGroup;
@@ -34,7 +35,7 @@ public class KillingBlowEnchantment extends CustomEnchantmentDefinition implemen
     public void init() {
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof LivingEntity damager) || !(event.getEntity() instanceof LivingEntity victim)) {
             return;
@@ -50,8 +51,8 @@ public class KillingBlowEnchantment extends CustomEnchantmentDefinition implemen
         if (event.getFinalDamage() > victim.getHealth()) {
             return;
         }
-        double damage = victim.getHealth() - event.getFinalDamage();
-        if (damage > 1.5) {
+        double health = victim.getHealth() - event.getFinalDamage();
+        if (health > 1.5) {
             return;
         }
 

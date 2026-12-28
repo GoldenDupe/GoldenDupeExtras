@@ -32,5 +32,8 @@ public class DataFlags {
     public static final PersistentDataKey<Boolean> PLAYED_BEFORE_14_12_2026_PDC_KEY = PersistentDataKey.of(PLAYED_BEFORE_14_12_2026_KEY, PersistentDataType.BOOLEAN);
 
     public static final NamespacedKey CHRISTMAS_2026_KEY = new NamespacedKey("goldendupe", "christmas_2026");
-    public static final PersistentDataKey<Boolean> CHRISTMAS_2026_PDC_KEY = PersistentDataKey.of(PLAYED_BEFORE_14_12_2026_KEY, PersistentDataType.BOOLEAN);
+    public static final PersistentDataKey<Boolean> CHRISTMAS_2026_PDC_KEY = PersistentDataKey.of(CHRISTMAS_2026_KEY, PersistentDataType.BOOLEAN);
+
+    public static final NamespacedKey PLAYER_EXPLOSION_KEY = new NamespacedKey("goldendupe", "player_explosion");
+    public static final PersistentDataKey<Boolean> PLAYER_EXPLOSION_PDC_KEY = PersistentDataKey.of(PLAYER_EXPLOSION_KEY, PersistentDataType.BOOLEAN);
 }

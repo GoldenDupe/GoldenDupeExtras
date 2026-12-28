@@ -13,6 +13,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.Nullable;
+import xyz.goldendupe.gd_extras.DataFlags;
 import xyz.goldendupe.gd_extras.GoldenDupe;
 import xyz.goldendupe.gd_extras.customitems.CustomItemHandler;
 
@@ -24,7 +25,7 @@ public class FireballWandHandler implements CustomItemHandler {
 
     @Override
     public void interactEvent(Player player, @Nullable Block block) {
-        player.launchProjectile(Fireball.class);
+        player.launchProjectile(Fireball.class).getPersistentDataContainer().set(DataFlags.PLAYER_EXPLOSION_PDC_KEY, true);
         player.getInventory().getItemInMainHand().setAmount(player.getInventory().getItemInMainHand().getAmount() - 1);
     }
 

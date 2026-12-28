@@ -152,13 +152,28 @@
   "product.enchantment.minecraft:vanishing_curse.title": "<red>Curse of Vanishing",
   "product.enchantment.minecraft:binding_curse.title": "<red>Curse of Binding",
   "product.enchantment.minecraft:wind_burst.title": "<yellow>Wind Burst I",
-  "product.enchantment.minecraft:mending.description": "<!i><red>Do not this <underlined>enchantment book<!underlined> is undupable.",
-  "product.enchantment.minecraft:frost_walker.description": "<!i><red>Do not this <underlined>enchantment book<!underlined> is undupable.",
-  "product.enchantment.minecraft:soul_speed.description": "<!i><red>Do not this <underlined>enchantment book<!underlined> is undupable.",
-  "product.enchantment.minecraft:swift_sneak.description": "<!i><red>Do not this <underlined>enchantment book<!underlined> is undupable.",
-  "product.enchantment.minecraft:vanishing_curse.description": "<!i><red>Do not this <underlined>enchantment book<!underlined> is undupable.",
-  "product.enchantment.minecraft:binding_curse.description": "<!i><red>Do not this <underlined>enchantment book<!underlined> is undupable.",
+  "product.enchantment.minecraft:mending.description": "<!i><red>Do note this <underlined>enchantment book<!underlined> is undupable.",
+  "product.enchantment.minecraft:frost_walker.description": "<!i><red>Do note this <underlined>enchantment book<!underlined> is undupable.",
+  "product.enchantment.minecraft:soul_speed.description": "<!i><red>Do note this <underlined>enchantment book<!underlined> is undupable.",
+  "product.enchantment.minecraft:swift_sneak.description": "<!i><red>Do note this <underlined>enchantment book<!underlined> is undupable.",
+  "product.enchantment.minecraft:vanishing_curse.description": "<!i><red>Do note this <underlined>enchantment book<!underlined> is undupable.",
+  "product.enchantment.minecraft:binding_curse.description": "<!i><red>Do note this <underlined>enchantment book<!underlined> is undupable.",
   "product.enchantment.minecraft:wind_burst.description": "<!i><red>Do note this <underlined>enchantment<!underlined> is undupable.\n<red>This enchantment makes applied item undupable!",
+
+  "product.enchantment.goldendupe:explosive.title": "<yellow>Explosive I",
+  "product.enchantment.goldendupe:explosive.description": "<!i><gray>Fires explosive TNT projectiles from bows and crossbows.<newline><red>Unrepairable and drains heavy durability per shot.\n<!i><red>Do note this <underlined>enchantment<!underlined> is undupable.\n<red>This enchantment makes applied item undupable!",
+
+  "product.enchantment.goldendupe:soul_weight.title": "<yellow>Soul Weight I",
+  "product.enchantment.goldendupe:soul_weight.description": "<!i><gray>Deals bonus sword damage based on your XP level <dark_gray>(up to +2.75 at level 275)<gray>.\n<!i><red>Do note this <underlined>enchantment<!underlined> is undupable.\n<red>This enchantment makes applied item undupable!",
+
+  "product.enchantment.goldendupe:reach.title": "<yellow>Reach I",
+  "product.enchantment.goldendupe:reach.description": "<!i><gray>Increases your sword attack reach by <yellow>+0.75 blocks<gray> per level.\n<!i><red>Do note this <underlined>enchantment<!underlined> is undupable.\n<red>This enchantment makes applied item undupable!",
+
+  "product.enchantment.goldendupe:charge.title": "<yellow>Charge I",
+  "product.enchantment.goldendupe:charge.description": "<!i><gray>Right-click with your sword to dash forward in the direction you are looking.\n<!i><red>Do note this <underlined>enchantment<!underlined> is undupable.\n<red>This enchantment makes applied item undupable!",
+
+  "product.enchantment.goldendupe:killing_blow.title": "<yellow>Killing Blow I",
+  "product.enchantment.goldendupe:killing_blow.description": "<!i><gray>Executes enemies dropped below <red>1.5 HP<gray> and restores <green>5 durability<gray> to your axe.\n<!i><red>Do note this <underlined>enchantment<!underlined> is undupable.\n<red>This enchantment makes applied item undupable!",
 
   "shop.page.kits.title": "Kits",
   "shop.page.kits.description": "<!i><gray>Basic item kits",

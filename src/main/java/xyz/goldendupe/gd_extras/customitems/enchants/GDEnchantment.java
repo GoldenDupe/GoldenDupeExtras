@@ -13,4 +13,5 @@ public class GDEnchantment {
     public static final Enchantment LEGACY = BootstrapEnchantment.LEGACY.asBukkitEnchantment();
     public static final Enchantment REACH = BootstrapEnchantment.REACH.asBukkitEnchantment();
     public static final Enchantment CHARGE = BootstrapEnchantment.CHARGE.asBukkitEnchantment();
+    public static final Enchantment SOUL_WEIGHT = BootstrapEnchantment.SOUL_WEIGHT.asBukkitEnchantment();
 }

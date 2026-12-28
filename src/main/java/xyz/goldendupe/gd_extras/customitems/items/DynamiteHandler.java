@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.Nullable;
+import xyz.goldendupe.gd_extras.DataFlags;
 import xyz.goldendupe.gd_extras.GoldenDupe;
 import xyz.goldendupe.gd_extras.customitems.CustomItemHandler;
 
@@ -29,6 +30,7 @@ public class DynamiteHandler implements CustomItemHandler {
             TNTPrimed tnt = player.getWorld().spawn(player.getLocation(), TNTPrimed.class);
             tnt.setVelocity(player.getLocation().getDirection().multiply(v));
             tnt.setSource(player);
+            tnt.getPersistentDataContainer().set(DataFlags.PLAYER_EXPLOSION_PDC_KEY, true);
         }
         var item = player.getInventory().getItemInMainHand();
         item.setAmount(item.getAmount() - 1);
